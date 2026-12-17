@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOOT & LOOP | Karaoke & Teatro Viernes a Domingo · Ropa Segunda Mano Olarain</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            ink: '#09090B',
+            surfaceSoft: '#F8FAFC',
+            surfaceMuted: '#F1F5F9',
+            borderCrisp: '#E2E8F0',
+            loopEmerald: '#059669',
+            loopGold: '#D97706',
+            loopTheater: '#7C3AED',
+            loopKaraoke: '#DB2777',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FFFFFF;
+      color: #09090B;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+      color: #09090B;
+    }
+    .app-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      box-sizing: border-box;
+    }
+    .card-surface {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+    }
+    .card-soft {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+    }
+    .glass-blur {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .auto-grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      width: 100%;
+    }
+    .auto-grid-compact {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      width: 100%;
+    }
+    .hero-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+      gap: 32px;
+      align-items: center;
+      width: 100%;
+    }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-overlay.is-hidden {
+      display: none !important;
+    }
+    @keyframes coinPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .coin-pop {
+      animation: coinPop 0.35s ease-out;
+    }
+    .grid-dots-light {
+      background-image: radial-gradient(rgba(9, 9, 11, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    img {
+      color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-[#FFFFFF] text-[#09090B] antialiased selection:bg-[#059669] selection:text-white">
+
+  <!-- Contenedor de Notificaciones Toast Centrado Abajo -->
+  <div id="toastContainer" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[110] flex flex-col items-center gap-2 w-full max-w-sm px-4 pointer-events-none"></div>
+
+  <!-- 1. BARRA SUPERIOR FIJA (STICKY TOP-0) -->
+  <header class="sticky top-0 z-40 w-full bg-[#FFFFFF]/95 border-b border-[#E2E8F0] glass-blur">
+    <div class="app-container h-16 sm:h-[72px] flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Logotipo Oficial LOOT & LOOP (Percha + Máscaras Teatro + Micrófono) -->
+      <a href="#inicio" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center group-hover:border-[#09090B] transition-all shadow-sm p-1">
+          <svg class="w-full h-full" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Loot & Loop">
+            <!-- Gancho y Percha -->
+            <path d="M100 38V27C100 16 116 16 116 26C116 32 110 35 104 38" stroke="#09090B" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M100 38L24 76C19 79 20 85 26 85H42" stroke="#09090B" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M100 38L176 76C181 79 180 85 174 85H158" stroke="#09090B" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Máscara Comedia (Izquierda) -->
+            <g transform="rotate(-7 64 96)">
+              <path d="M46 76C54 79 74 79 82 76C84 96 78 116 64 121C50 116 44 96 46 76Z" fill="#09090B"/>
+              <path d="M52 91C55 87 60 87 62 91" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+              <path d="M67 91C70 87 75 87 77 91" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+              <path d="M54 102C59 111 70 111 75 102C69 105 60 105 54 102Z" fill="#FFFFFF"/>
+            </g>
+            <!-- Micrófono Retro Central -->
+            <rect x="89" y="56" width="22" height="39" rx="11" fill="#09090B"/>
+            <line x1="90" y1="66" x2="97" y2="66" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="103" y1="66" x2="110" y2="66" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="90" y1="73" x2="97" y2="73" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="103" y1="73" x2="110" y2="73" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="90" y1="80" x2="97" y2="80" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="103" y1="80" x2="110" y2="80" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M84 78V86C84 96 116 96 116 86V78" stroke="#09090B" stroke-width="4.5" stroke-linecap="round"/>
+            <rect x="93" y="98" width="14" height="6" rx="2" fill="#09090B"/>
+            <rect x="95.5" y="106" width="9" height="14" rx="2" fill="#09090B"/>
+            <!-- Máscara Tragedia (Derecha) -->
+            <g transform="rotate(7 136 96)">
+              <path d="M118 76C126 79 146 79 154 76C156 96 150 116 136 121C122 116 116 96 118 76Z" fill="#09090B"/>
+              <path d="M123 89C126 93 131 93 133 89" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+              <path d="M138 89C141 93 146 93 148 89" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+              <path d="M125 108C130 100 141 100 146 108C140 105 131 105 125 108Z" fill="#FFFFFF"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <span style="font-family: Georgia, 'Times New Roman', serif;" class="font-bold text-lg sm:text-xl tracking-tight text-[#09090B] block leading-none">
+            Loot &amp; Loop
+          </span>
+          <span class="block text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-[#334155] font-bold mt-1">
+            KARAOKE · TEATRO · VESTUARIO
+          </span>
+        </div>
+      </a>
+
+      <!-- Enlaces de navegación desktop -->
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-[#334155]">
+        <a href="#concursos-finde" class="hover:text-[#059669] transition-colors">Concursos Finde</a>
+        <a href="#perchero-secondhand" class="hover:text-[#059669] transition-colors">El Perchero</a>
+        <a href="#showroom-olarain" class="hover:text-[#059669] transition-colors">Olarain & Comunidad</a>
+        <a href="#faq" class="hover:text-[#059669] transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Saldo Loot Coins + Mis Canjes + Exportar HTML + Sello Oficial Arriba a la Derecha -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] text-[#D97706] text-xs sm:text-sm font-bold shadow-sm">
+          <span class="text-sm leading-none">🪙</span>
+          <span id="navCoinsValue" class="font-display text-[#09090B]">280</span>
+          <span class="text-[11px] font-bold text-[#D97706]">LC</span>
+        </div>
+
+        <button id="openDrawerBtn" type="button" class="px-3 sm:px-3.5 py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-display font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 shadow-sm">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span class="hidden sm:inline">Mis Canjes</span>
+          <span id="redeemedBadgeCount" class="px-1.5 py-0.5 text-[10px] rounded-full bg-white text-[#09090B] font-extrabold">0</span>
+        </button>
+
+        <button type="button" onclick="exportPageToFile()" title="Descargar archivo HTML para subir a Google Drive" class="px-2.5 sm:px-3 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] hover:border-[#09090B] text-[#09090B] font-display font-bold text-xs transition-all flex items-center gap-1.5 shadow-sm">
+          <svg class="w-4 h-4 text-[#059669] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+          <span class="hidden md:inline">Exportar HTML</span>
+        </button>
+
+        <!-- Logo Oficial en la esquina superior derecha -->
+        <a href="#inicio" title="Loot & Loop · Karaoke · Teatro · Vestuario" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#09090B] transition-all shrink-0">
+          <svg class="w-9 h-7" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M100 38V27C100 16 116 16 116 26C116 32 110 35 104 38" stroke="#09090B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M100 38L24 76C19 79 20 85 26 85H42" stroke="#09090B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M100 38L176 76C181 79 180 85 174 85H158" stroke="#09090B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <g transform="rotate(-7 64 96)">
+              <path d="M46 76C54 79 74 79 82 76C84 96 78 116 64 121C50 116 44 96 46 76Z" fill="#09090B"/>
+              <path d="M52 91C55 87 60 87 62 91" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+              <path d="M67 91C70 87 75 87 77 91" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+              <path d="M54 102C59 111 70 111 75 102C69 105 60 105 54 102Z" fill="#FFFFFF"/>
+            </g>
+            <rect x="89" y="56" width="22" height="39" rx="11" fill="#09090B"/>
+            <line x1="90" y1="68" x2="97" y2="68" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+            <line x1="103" y1="68" x2="110" y2="68" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+            <line x1="90" y1="77" x2="97" y2="77" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+            <line x1="103" y1="77" x2="110" y2="77" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M84 78V86C84 96 116 96 116 86V78" stroke="#09090B" stroke-width="5" stroke-linecap="round"/>
+            <rect x="93" y="98" width="14" height="6" rx="2" fill="#09090B"/>
+            <rect x="95.5" y="106" width="9" height="14" rx="2" fill="#09090B"/>
+            <g transform="rotate(7 136 96)">
+              <path d="M118 76C126 79 146 79 154 76C156 96 150 116 136 121C122 116 116 96 118 76Z" fill="#09090B"/>
+              <path d="M123 89C126 93 131 93 133 89" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+              <path d="M138 89C141 93 146 93 148 89" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+              <path d="M125 108C130 100 141 100 146 108C140 105 131 105 125 108Z" fill="#FFFFFF"/>
+            </g>
+          </svg>
+        </a>
+
+        <button id="mobileMenuToggle" type="button" aria-label="Menú" class="lg:hidden p-2 rounded-xl card-soft text-[#09090B] hover:bg-[#F1F5F9]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-[#FFFFFF] border-t border-[#E2E8F0] w-full">
+      <div class="app-container py-3 flex flex-col gap-1.5">
+        <a href="#concursos-finde" class="py-2 px-3 rounded-xl text-sm font-semibold text-[#09090B] hover:bg-[#F8FAFC] hover:text-[#059669]">Concursos Finde (Vie–Dom)</a>
+        <a href="#perchero-secondhand" class="py-2 px-3 rounded-xl text-sm font-semibold text-[#09090B] hover:bg-[#F8FAFC] hover:text-[#059669]">El Perchero (15 prendas)</a>
+        <a href="#showroom-olarain" class="py-2 px-3 rounded-xl text-sm font-semibold text-[#09090B] hover:bg-[#F8FAFC] hover:text-[#059669]">Olarain & Comunidad</a>
+        <a href="#faq" class="py-2 px-3 rounded-xl text-sm font-semibold text-[#09090B] hover:bg-[#F8FAFC] hover:text-[#059669]">FAQ</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION + LOOT & LOOP STAGE PASS -->
+  <section id="inicio" class="w-full py-12 sm:py-16 lg:py-20 bg-[#FFFFFF] grid-dots-light border-b border-[#E2E8F0]">
+    <div class="app-container">
+      <div class="hero-split">
+        <!-- Columna Izquierda: Propuesta de Valor -->
+        <div class="space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] text-xs font-bold tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-[#059669] animate-ping shrink-0"></span>
+            <span>CONCURSOS VIERNES A DOMINGO · OLARAIN DONOSTIA</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-[#09090B]">
+            Canta, actúa y estrena ropa de segunda mano.
+          </h1>
+
+          <p class="text-sm sm:text-base text-[#334155] leading-relaxed">
+            Gana <strong class="text-[#D97706]">Loot Coins</strong> subiendo al escenario de <strong class="text-[#09090B]">Karaoke Night</strong> y <strong class="text-[#7C3AED]">Teatro & Impro</strong> cada fin de semana (viernes, sábado y domingo) en <strong class="text-[#09090B]">Olarain</strong>, y canjéalos por prendas vintage únicas verificadas. Reservar turno es gratis (<strong class="text-[#09090B]">0 LC</strong>).
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" onclick="openSignupModal('Karaoke Night')" class="px-5 py-3.5 rounded-2xl bg-[#09090B] hover:bg-zinc-800 text-white font-display font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center gap-2">
+              <span>🎤 Reservar turno en escenario (0 LC)</span>
+            </button>
+            <a href="#perchero-secondhand" class="px-5 py-3.5 rounded-2xl bg-[#FFFFFF] border-2 border-[#09090B] hover:bg-[#F8FAFC] text-[#09090B] font-display font-bold text-xs sm:text-sm transition-all flex items-center gap-2">
+              <span>🧥 Explorar el perchero</span>
+            </a>
+          </div>
+
+          <div class="pt-3 border-t border-[#E2E8F0] flex flex-wrap gap-2 text-xs font-semibold text-[#334155]">
+            <span class="px-3 py-1.5 rounded-xl card-soft">🗓️ Viernes a Domingo (Teatro + Karaoke)</span>
+            <span class="px-3 py-1.5 rounded-xl card-soft">🎟️ 0 LC al reservar · Ganas al actuar</span>
+            <span class="px-3 py-1.5 rounded-xl card-soft">♻️ Segunda Mano Curada e Higienizada</span>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: LOOT & LOOP Stage Pass (Blanco con borde marcado, SIN racha) -->
+        <div class="w-full">
+          <div class="rounded-3xl p-5 sm:p-7 bg-[#FFFFFF] border-2 border-[#09090B] shadow-xl relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#059669] via-[#D97706] to-[#7C3AED]"></div>
+
+            <!-- Cabecera del Pass -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E2E8F0]">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center text-lg shrink-0">
+                  🎟️
+                </div>
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-[#059669] block">Stage & Wardrobe Pass</span>
+                  <span class="font-display font-bold text-base text-[#09090B]">LOOT & LOOP Stage Pass</span>
+                </div>
+              </div>
+              <span id="passTierTag" class="px-3 py-1 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] text-xs font-bold">
+                Artista de Finde 🎤
+              </span>
+            </div>
+
+            <!-- Saldo Disponible, Ganado los Findes y Prendas Canjeadas -->
+            <div class="my-5 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <span class="text-xs font-semibold text-[#475569] block">Saldo Disponible</span>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span id="passCoinsBig" class="font-display font-bold text-4xl sm:text-5xl text-[#09090B]">280</span>
+                  <span class="text-sm font-bold text-[#D97706]">Loot Coins 🪙</span>
+                </div>
+              </div>
+              <div class="text-left sm:text-right space-y-1">
+                <span id="passWeekendEarnedBadge" class="inline-block px-2.5 py-1 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] text-xs font-display font-bold text-[#D97706]">
+                  🏆 Ganado los Findes: 460 LC
+                </span>
+                <span id="passRedeemedStats" class="block text-xs font-semibold text-[#475569]">Prendas canjeadas: 1</span>
+              </div>
+            </div>
+
+            <!-- Último Premio -->
+            <div class="mb-4 p-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-base shrink-0">🥈</span>
+                <div class="min-w-0">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#475569] block">Último Premio</span>
+                  <span id="lastWeekendPrizeText" class="font-display font-bold text-xs text-[#09090B] truncate block">2º Puesto Karaoke · +180 LC</span>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-md bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] font-display font-bold text-[10px] shrink-0">VERIFICADO</span>
+            </div>
+
+            <!-- Simulador Interactivo de Resultados del Fin de Semana -->
+            <div class="mb-4 p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-display font-bold text-[#09090B]">⚡ Simulador de resultados del finde</span>
+                  <button type="button" onclick="quickAddCoins(300)" class="px-2.5 py-1 rounded-xl bg-[#D97706] hover:bg-amber-700 text-white font-display font-bold text-[11px] shadow-sm transition-all cursor-pointer active:scale-95">
+                    +300 LC · Sumar puntos
+                  </button>
+                </div>
+                <!-- Selector Karaoke / Teatro -->
+                <div class="inline-flex rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] p-0.5">
+                  <button type="button" id="simModeKaraoke" onclick="setSimMode('Karaoke Night')" class="px-2.5 py-1 rounded-lg text-[11px] font-display font-bold bg-[#DB2777] text-white transition-all">
+                    🎤 Karaoke
+                  </button>
+                  <button type="button" id="simModeTheater" onclick="setSimMode('Teatro & Impro')" class="px-2.5 py-1 rounded-lg text-[11px] font-display font-bold text-[#334155] hover:text-[#09090B] transition-all">
+                    🎭 Teatro
+                  </button>
+                </div>
+              </div>
+
+              <!-- Botones 1er Puesto, 2º Puesto, 3er Puesto, Participar -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" onclick="simulateResult('1er Puesto')" class="p-2.5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFBEB] border-2 border-[#CBD5E1] hover:border-[#D97706] shadow-sm hover:shadow text-center transition-all cursor-pointer active:scale-95">
+                  <span class="text-sm block">🥇</span>
+                  <span class="font-display font-bold text-[11px] text-[#09090B] block">1er Puesto</span>
+                  <span id="simLabel1st" class="font-display font-bold text-[11px] text-[#D97706]">+300 LC</span>
+                </button>
+                <button type="button" onclick="simulateResult('2º Puesto')" class="p-2.5 rounded-xl bg-[#FFFFFF] hover:bg-[#ECFDF5] border-2 border-[#CBD5E1] hover:border-[#059669] shadow-sm hover:shadow text-center transition-all cursor-pointer active:scale-95">
+                  <span class="text-sm block">🥈</span>
+                  <span class="font-display font-bold text-[11px] text-[#09090B] block">2º Puesto</span>
+                  <span id="simLabel2nd" class="font-display font-bold text-[11px] text-[#059669]">+180 LC</span>
+                </button>
+                <button type="button" onclick="simulateResult('3er Puesto')" class="p-2.5 rounded-xl bg-[#FFFFFF] hover:bg-[#ECFDF5] border-2 border-[#CBD5E1] hover:border-[#059669] shadow-sm hover:shadow text-center transition-all cursor-pointer active:scale-95">
+                  <span class="text-sm block">🥉</span>
+                  <span class="font-display font-bold text-[11px] text-[#09090B] block">3er Puesto</span>
+                  <span id="simLabel3rd" class="font-display font-bold text-[11px] text-[#059669]">+100 LC</span>
+                </button>
+                <button type="button" onclick="simulateResult('Participar')" class="p-2.5 rounded-xl bg-[#FFFFFF] hover:bg-[#ECFDF5] border-2 border-[#CBD5E1] hover:border-[#059669] shadow-sm hover:shadow text-center transition-all cursor-pointer active:scale-95">
+                  <span class="text-sm block">🎟️</span>
+                  <span class="font-display font-bold text-[11px] text-[#09090B] block">Participar</span>
+                  <span id="simLabelPart" class="font-display font-bold text-[11px] text-[#059669]">+40 LC</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Historial reciente de puntos ganados los fines de semana -->
+            <div class="mb-4 space-y-1.5">
+              <span class="text-[11px] font-bold text-[#475569] block">Historial reciente de puntos ganados los fines de semana:</span>
+              <div id="weekendHistoryList" class="space-y-1.5 max-h-24 overflow-y-auto">
+                <!-- Rellenado dinámico -->
+              </div>
+            </div>
+
+            <!-- Barra de progreso hacia Cazadora Denim Azul Vintage (390 LC) -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs gap-2">
+                <span id="progressGoalText" class="text-[#334155] font-semibold">Te faltan 110 LC para Cazadora Denim Azul Vintage (390 LC)</span>
+                <span id="progressGoalPct" class="text-[#059669] font-display font-bold shrink-0">72%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-[#F1F5F9] overflow-hidden border border-[#E2E8F0]">
+                <div id="passGoalBar" class="h-full bg-gradient-to-r from-[#059669] to-[#D97706] rounded-full transition-all duration-500" style="width: 72%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SECCIÓN CONCURSOS DEL FINDE (VIERNES A DOMINGO, LOS 3 DÍAS AMBOS) -->
+  <section id="concursos-finde" class="w-full py-16 sm:py-20 bg-[#F8FAFC] border-b border-[#E2E8F0]">
+    <div class="app-container space-y-10">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#059669]">Escenario Olarain · Viernes a Domingo</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#09090B]">Concursos del Finde: Karaoke & Teatro</h2>
+        <p class="text-sm sm:text-base text-[#334155]">
+          Los 3 días del fin de semana (<strong class="text-[#09090B]">Viernes, Sábado y Domingo</strong>) celebramos ambos formatos con temática diferente cada semana. <strong class="text-[#09090B]">Reservar turno es 0 LC</strong>; los puntos se suman al participar y ganar en directo.
+        </p>
+      </div>
+
+      <!-- Banner Destacado Temática Activa de la Semana -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#FFFFFF] border-2 border-[#09090B] shadow-md">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[#D97706] text-xs font-display font-bold">
+              <span>🪩 TEMÁTICA ACTIVA DE LA SEMANA · VIERNES, SÁBADO Y DOMINGO</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-[#09090B]">
+              «Años 80 & Movida Retro»
+            </h3>
+            <p class="text-sm text-[#334155] leading-relaxed">
+              Clásicos del pop-rock ochentero, himnos de la Movida, escenas míticas del cine de los 80 e improvisación retro durante los 3 días del fin de semana en Olarain.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+            <div class="px-4 py-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-center">
+              <span class="text-[11px] font-semibold text-[#475569] block">Bote acumulado Vie · Sáb · Dom</span>
+              <span class="font-display font-bold text-xl text-[#D97706]">1.850 Loot Coins 🪙</span>
+            </div>
+            <button type="button" onclick="openSignupModal('Karaoke Night')" class="px-5 py-3.5 rounded-2xl bg-[#059669] hover:bg-emerald-700 text-white font-display font-bold text-xs transition-all text-center shadow-sm">
+              Reservar turno (0 LC)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dos Tarjetas Principales Lado a Lado (Auto-Fit) -->
+      <div class="auto-grid-cards">
+        <!-- Tarjeta 1: Teatro & Impro Show (Violeta #7C3AED) -->
+        <div class="p-6 sm:p-7 rounded-3xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#7C3AED] transition-all flex flex-col justify-between gap-6 shadow-sm">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] text-[#7C3AED] font-display font-bold text-xs">
+                18:30H · VIERNES, SÁBADO Y DOMINGO
+              </span>
+              <span class="text-xs font-semibold text-[#475569]">Solista o Grupo</span>
+            </div>
+
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-[#F5F3FF] border border-[#DDD6FE] flex items-center justify-center text-2xl shrink-0">
+                🎭
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-[#09090B]">Teatro & Impro Show</h3>
+                <p class="text-xs font-semibold text-[#475569]">Auditorio Olarain · Los 3 días del finde</p>
+              </div>
+            </div>
+
+            <p class="text-sm text-[#334155] leading-relaxed">
+              Escena corta, monólogo o improvisación teatral inspirada en <strong class="text-[#09090B]">Años 80 & Movida Retro</strong>. <strong class="text-[#7C3AED]">+50 LC por participar en vivo</strong> y hasta <strong class="text-[#D97706]">+320 LC</strong> en el podio diario.
+            </p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+              <div class="p-2.5 rounded-2xl bg-[#F5F3FF] border border-[#DDD6FE] text-center">
+                <span class="text-sm block">🎟️</span>
+                <span class="text-[11px] font-semibold text-[#475569] block">Participar</span>
+                <span class="font-display font-bold text-sm text-[#7C3AED]">+50 LC</span>
+              </div>
+              <div class="p-2.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-center">
+                <span class="text-sm block">🥉</span>
+                <span class="text-[11px] font-semibold text-[#475569] block">3er Puesto</span>
+                <span class="font-display font-bold text-sm text-[#09090B]">+120 LC</span>
+              </div>
+              <div class="p-2.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-center">
+                <span class="text-sm block">🥈</span>
+                <span class="text-[11px] font-semibold text-[#475569] block">2º Puesto</span>
+                <span class="font-display font-bold text-sm text-[#09090B]">+200 LC</span>
+              </div>
+              <div class="p-2.5 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] text-center">
+                <span class="text-sm block">🥇</span>
+                <span class="text-[11px] font-semibold text-[#475569] block">1er Puesto</span>
+                <span class="font-display font-bold text-sm text-[#D97706]">+320 LC</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="openSignupModal('Teatro & Impro Show')" class="w-full py-3.5 px-4 rounded-2xl bg-[#7C3AED] hover:bg-violet-700 text-white font-display font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-sm">
+            <span>🎭 Reservar turno Teatro (0 LC)</span>
+          </button>
+        </div>
+
+        <!-- Tarjeta 2: Karaoke Night (Magenta #DB2777) -->
+        <div class="p-6 sm:p-7 rounded-3xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#DB2777] transition-all flex flex-col justify-between gap-6 shadow-sm">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-xl bg-[#FDF2F8] border border-[#FBCFE8] text-[#DB2777] font-display font-bold text-xs">
+                21:00H · VIERNES, SÁBADO Y DOMINGO
+              </span>
+              <span class="text-xs font-semibold text-[#475569]">Individual o Dúo</span>
+            </div>
+
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-[#FDF2F8] border border-[#FBCFE8] flex items-center justify-center text-2xl shrink-0">
+                🎤
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-[#09090B]">Karaoke Night</h3>
+                <p class="text-xs font-semibold text-[#475569]">Sala Principal Olarain · Los 3 días del finde</p>
+              </div>
+            </div>
+
+            <p class="text-sm text-[#334155] leading-relaxed">
+              Interpreta un temazo de <strong class="text-[#09090B]">Años 80 & Movida Retro</strong> viernes, sábado o domingo. <strong class="text-[#DB2777]">+40 LC por participar en vivo</strong> y hasta <strong class="text-[#D97706]">+300 LC</strong> en el podio nocturno.
+            </p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+              <div class="p-2.5 rounded-2xl bg-[#FDF2F8] border border-[#FBCFE8] text-center">
+                <span class="text-sm block">🎟️</span>
+                <span class="text-[11px] font-semibold text-[#475569] block">Participar</span>
+                <span class="font-display font-bold text-sm text-[#DB2777]">+40 LC</span>
+              </div>
+              <div class="p-2.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-center">
+                <span class="text-sm block">🥉</span>
+                <span class="text-[11px] font-semibold text-[#475569] block">3er Puesto</span>
+                <span class="font-display font-bold text-sm text-[#09090B]">+100 LC</span>
+              </div>
+              <div class="p-2.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-center">
+                <span class="text-sm block">🥈</span>
+                <span class="text-[11px] font-semibold text-[#475569] block">2º Puesto</span>
+                <span class="font-display font-bold text-sm text-[#09090B]">+180 LC</span>
+              </div>
+              <div class="p-2.5 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] text-center">
+                <span class="text-sm block">🥇</span>
+                <span class="text-[11px] font-semibold text-[#475569] block">1er Puesto</span>
+                <span class="font-display font-bold text-sm text-[#D97706]">+300 LC</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="openSignupModal('Karaoke Night')" class="w-full py-3.5 px-4 rounded-2xl bg-[#DB2777] hover:bg-pink-700 text-white font-display font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-sm">
+            <span>🎤 Reservar turno Karaoke (0 LC)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Calendario de Próximas 4 Temáticas Semanales -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display font-bold text-xl text-[#09090B]">🗓️ Próximas 4 Temáticas Semanales (Viernes a Domingo)</h3>
+          <span class="text-xs font-semibold text-[#475569]">Selecciona una edición para ver detalle</span>
+        </div>
+
+        <div id="themesGrid" class="auto-grid-compact">
+          <!-- Renderizado dinámico -->
+        </div>
+
+        <div id="themeDetailBanner" class="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-sm">
+          <!-- Detalle dinámico -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CATÁLOGO 'EL PERCHERO SECOND-HAND' (15 PRENDAS ÚNICAS) -->
+  <section id="perchero-secondhand" class="w-full py-16 sm:py-20 bg-[#FFFFFF] border-b border-[#E2E8F0]">
+    <div class="app-container space-y-8">
+      <!-- Cabecera y Controles -->
+      <div class="space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#059669]">Piezas Únicas Verificadas e Higienizadas</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-[#09090B]">El Perchero Second-Hand (<span id="catalogTotalCount">15</span> prendas)</h2>
+            <p class="text-sm sm:text-base text-[#334155] max-w-2xl">
+              Canjea los puntos ganados en Karaoke y Teatro por moda circular curada en Donostia. Saldo disponible: <strong id="catalogSaldoDisplay" class="text-[#D97706]">280 Loot Coins</strong>.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl card-soft cursor-pointer hover:border-[#059669] transition-all select-none">
+              <input type="checkbox" id="affordableOnlyCheckbox" class="w-4 h-4 rounded accent-[#059669] cursor-pointer" />
+              <span class="text-xs font-semibold text-[#09090B]">Solo disponibles con mi saldo (<span id="checkboxCoinsLabel" class="text-[#D97706] font-bold">280 LC</span>)</span>
+            </label>
+
+            <select id="sortSelect" class="px-3.5 py-2.5 rounded-2xl card-soft text-xs font-display font-bold text-[#09090B] focus:outline-none focus:border-[#059669]">
+              <option value="featured">Orden: Destacados</option>
+              <option value="asc">Puntos: Menor a mayor</option>
+              <option value="desc">Puntos: Mayor a menor</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Filtros por 7 Categorías + Buscador -->
+        <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+          <div id="catalogFilters" class="flex flex-wrap gap-2">
+            <button type="button" data-cat="all" class="cat-filter-btn active px-3.5 py-2 rounded-xl text-xs font-display font-bold bg-[#09090B] text-white transition-all">
+              Todo (15)
+            </button>
+            <button type="button" data-cat="jackets" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-display font-bold card-soft text-[#334155] hover:border-[#09090B] transition-all">
+              Chaquetas & Abrigos
+            </button>
+            <button type="button" data-cat="hoodies" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-display font-bold card-soft text-[#334155] hover:border-[#09090B] transition-all">
+              Sudaderas
+            </button>
+            <button type="button" data-cat="tees" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-display font-bold card-soft text-[#334155] hover:border-[#09090B] transition-all">
+              Camisetas & Camisas
+            </button>
+            <button type="button" data-cat="pants" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-display font-bold card-soft text-[#334155] hover:border-[#09090B] transition-all">
+              Pantalones & Vaqueros
+            </button>
+            <button type="button" data-cat="sneakers" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-display font-bold card-soft text-[#334155] hover:border-[#09090B] transition-all">
+              Zapatillas
+            </button>
+            <button type="button" data-cat="accessories" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-display font-bold card-soft text-[#334155] hover:border-[#09090B] transition-all">
+              Accesorios
+            </button>
+          </div>
+
+          <input
+            type="search"
+            id="searchCatalogInput"
+            placeholder="Buscar prenda, marca o talla..."
+            class="px-3.5 py-2 rounded-xl card-soft text-xs text-[#09090B] placeholder-[#475569] focus:outline-none focus:border-[#059669] lg:w-64"
+          />
+        </div>
+      </div>
+
+      <!-- Grid Auto-Fit de las 15 Prendas -->
+      <div id="secondHandGrid" class="auto-grid-cards">
+        <!-- Renderizado dinámico -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. OLARAIN HUB & COMUNIDAD LOOT & LOOP -->
+  <section id="showroom-olarain" class="w-full py-16 sm:py-20 bg-[#F8FAFC] border-b border-[#E2E8F0]">
+    <div class="app-container space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2.5">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#059669]">Olarain · Donostia - San Sebastián</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#09090B]">Olarain Hub & Comunidad LOOT & LOOP</h2>
+        <p class="text-sm sm:text-base text-[#334155]">
+          Escenario de concursos de viernes a domingo y perchero físico de segunda mano en <strong class="text-[#09090B]">Olarain (Paseo de Ondarreta, 24 · Donostia)</strong>.
+        </p>
+      </div>
+
+      <!-- Tarjetas de Horarios -->
+      <div class="auto-grid-cards">
+        <div class="p-6 rounded-3xl bg-[#FFFFFF] border border-[#E2E8F0] space-y-2 shadow-sm">
+          <span class="text-xs font-bold text-[#7C3AED] uppercase tracking-wider block">🎭 HORARIO CONCURSOS FINDE</span>
+          <h3 class="font-display font-bold text-xl text-[#09090B]">Viernes a Domingo</h3>
+          <p class="text-sm text-[#334155] leading-relaxed">
+            Los 3 días: <strong class="text-[#09090B]">18:30h · Teatro & Impro</strong><br/>
+            Los 3 días: <strong class="text-[#09090B]">21:00h · Karaoke Night</strong>
+          </p>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-[#FFFFFF] border border-[#E2E8F0] space-y-2 shadow-sm">
+          <span class="text-xs font-bold text-[#059669] uppercase tracking-wider block">🧥 HORARIO PERCHERO & RECOGIDA</span>
+          <h3 class="font-display font-bold text-xl text-[#09090B]">Miércoles a Domingo</h3>
+          <p class="text-sm text-[#334155] leading-relaxed">
+            <strong class="text-[#09090B]">17:00 – 22:30h</strong> en Olarain, Donostia.<br/>
+            Higienización ecológica garantizada en cada prenda.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bloque Destacado COMUNIDAD LOOT & LOOP -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-[#ECFDF5]/60 border-2 border-[#059669]/30 space-y-6">
+        <div class="space-y-1.5">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#059669] block">COMUNIDAD LOOT & LOOP</span>
+          <h3 class="font-display font-bold text-2xl sm:text-3xl text-[#09090B]">Cultura Viva & Moda Circular en Donostia</h3>
+        </div>
+
+        <div class="auto-grid-compact">
+          <div class="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] shadow-sm">
+            <span class="font-display font-bold text-3xl text-[#09090B] block">38 ediciones</span>
+            <span class="text-xs sm:text-sm font-semibold text-[#334155] mt-1 block">de Karaoke y Teatro celebradas</span>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] shadow-sm">
+            <span id="statClothesReused" class="font-display font-bold text-3xl text-[#059669] block">642 prendas</span>
+            <span class="text-xs sm:text-sm font-semibold text-[#334155] mt-1 block">second-hand estrenadas</span>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+          Cada prenda del perchero es una pieza única rescatada, revisada e higienizada para que tenga una segunda vida contigo en Donostia.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PREGUNTAS FRECUENTES (FAQ) EN ACORDEÓN BLANCO CON LETRA NEGRA -->
+  <section id="faq" class="w-full py-16 sm:py-20 bg-[#FFFFFF] border-b border-[#E2E8F0]">
+    <div class="app-container max-w-3xl space-y-8">
+      <div class="text-center space-y-2">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#059669]">Resuelve tus dudas</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#09090B]">Preguntas Frecuentes</h2>
+      </div>
+
+      <div class="space-y-3" id="faqContainer">
+        <div class="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] overflow-hidden shadow-sm">
+          <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-[#09090B] hover:bg-[#F8FAFC] transition-colors">
+            <span>¿Qué días se celebran los concursos de Karaoke y Teatro?</span>
+            <span class="faq-plus text-[#059669] text-xl font-bold shrink-0">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-[#334155] leading-relaxed">
+            Los 3 días del fin de semana: <strong class="text-[#09090B]">Viernes, Sábado y Domingo</strong>. Cada tarde celebramos primero <strong class="text-[#7C3AED]">Teatro & Impro Show a las 18:30h</strong> y después <strong class="text-[#DB2777]">Karaoke Night a las 21:00h</strong>, ambos inspirados en la temática semanal activa.
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] overflow-hidden shadow-sm">
+          <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-[#09090B] hover:bg-[#F8FAFC] transition-colors">
+            <span>¿Gano puntos al reservar turno o al subir al escenario?</span>
+            <span class="faq-plus text-[#059669] text-xl font-bold shrink-0">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-[#334155] leading-relaxed">
+            Reservar turno online es gratuito (<strong class="text-[#09090B]">0 LC</strong>) y sirve para asegurar tu plaza en el cartel del día. Los Loot Coins se ganan al subir al escenario a actuar: <strong class="text-[#DB2777]">+40 LC</strong> en Karaoke o <strong class="text-[#7C3AED]">+50 LC</strong> en Teatro solo por participar, y hasta <strong class="text-[#D97706]">+300 LC / +320 LC</strong> si quedas en el podio.
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] overflow-hidden shadow-sm">
+          <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-[#09090B] hover:bg-[#F8FAFC] transition-colors">
+            <span>¿Cómo se higieniza la ropa de segunda mano del perchero?</span>
+            <span class="faq-plus text-[#059669] text-xl font-bold shrink-0">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-[#334155] leading-relaxed">
+            Cada prenda pasa por control de calidad de costuras y cremalleras, lavado hipoalergénico e higienización térmica con vapor (y ozono en zapatillas) antes de colgarse en el perchero de Olarain. En cada ficha indicamos su nota de estado y medidas exactas.
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] overflow-hidden shadow-sm">
+          <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-[#09090B] hover:bg-[#F8FAFC] transition-colors">
+            <span>¿Cómo recojo la prenda que he canjeado con mi código QR?</span>
+            <span class="faq-plus text-[#059669] text-xl font-bold shrink-0">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-[#334155] leading-relaxed">
+            Al canjear una pieza única, se guarda automáticamente en el panel <strong class="text-[#09090B]">«Mis Canjes»</strong> con un ticket QR único (<strong class="text-[#059669]">LL-OLA-XXXX</strong>). Solo tienes que enseñarlo en el córner LOOT & LOOP de Olarain de miércoles a domingo entre las 17:00h y las 22:30h.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER EDITORIAL BLANCO/SUAVE -->
+  <footer class="w-full bg-[#F8FAFC] py-12">
+    <div class="app-container space-y-8">
+      <div class="auto-grid-cards pb-8 border-b border-[#E2E8F0]">
+        <div class="space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-11 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] flex items-center justify-center p-1 shrink-0">
+              <svg class="w-full h-full" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M100 38V27C100 16 116 16 116 26C116 32 110 35 104 38" stroke="#09090B" stroke-width="6.5" stroke-linecap="round"/>
+                <path d="M100 38L24 76C19 79 20 85 26 85H42" stroke="#09090B" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M100 38L176 76C181 79 180 85 174 85H158" stroke="#09090B" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <g transform="rotate(-7 64 96)">
+                  <path d="M46 76C54 79 74 79 82 76C84 96 78 116 64 121C50 116 44 96 46 76Z" fill="#09090B"/>
+                  <path d="M52 91C55 87 60 87 62 91" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M67 91C70 87 75 87 77 91" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M54 102C59 111 70 111 75 102C69 105 60 105 54 102Z" fill="#FFFFFF"/>
+                </g>
+                <rect x="89" y="56" width="22" height="39" rx="11" fill="#09090B"/>
+                <line x1="90" y1="68" x2="97" y2="68" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="103" y1="68" x2="110" y2="68" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="90" y1="77" x2="97" y2="77" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="103" y1="77" x2="110" y2="77" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M84 78V86C84 96 116 96 116 86V78" stroke="#09090B" stroke-width="4.5" stroke-linecap="round"/>
+                <rect x="93" y="98" width="14" height="6" rx="2" fill="#09090B"/>
+                <rect x="95.5" y="106" width="9" height="14" rx="2" fill="#09090B"/>
+                <g transform="rotate(7 136 96)">
+                  <path d="M118 76C126 79 146 79 154 76C156 96 150 116 136 121C122 116 116 96 118 76Z" fill="#09090B"/>
+                  <path d="M123 89C126 93 131 93 133 89" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M138 89C141 93 146 93 148 89" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M125 108C130 100 141 100 146 108C140 105 131 105 125 108Z" fill="#FFFFFF"/>
+                </g>
+              </svg>
+            </div>
+            <div>
+              <span style="font-family: Georgia, 'Times New Roman', serif;" class="font-bold text-xl text-[#09090B] block leading-none">Loot &amp; Loop</span>
+              <span class="block text-[10px] uppercase tracking-[0.18em] text-[#334155] font-bold mt-1">KARAOKE · TEATRO · VESTUARIO</span>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+            <strong class="text-[#09090B]">Canta, actúa y estrena ropa de segunda mano.</strong> Concursos de Karaoke y Teatro de viernes a domingo + moda circular en Olarain, Donostia.
+          </p>
+        </div>
+
+        <div class="space-y-1.5 text-xs sm:text-sm">
+          <h4 class="font-display font-bold text-[#09090B]">Olarain · Donostia</h4>
+          <p class="text-[#334155]">📍 Paseo de Ondarreta, 24 · Olarain</p>
+          <p class="text-[#334155]">20018 Donostia / San Sebastián, Gipuzkoa</p>
+          <p class="text-[#059669] font-bold pt-1">hola@lootandloop.eus</p>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="font-display font-bold text-sm text-[#09090B]">Accesos Rápidos</h4>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openSignupModal('Karaoke Night')" class="px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#09090B] text-xs font-display font-bold text-[#09090B]">
+              Reservar Turno (0 LC)
+            </button>
+            <button id="footerOpenDrawerBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-xs font-display font-bold text-[#059669]">
+              Abrir Mis Canjes
+            </button>
+            <button type="button" onclick="exportPageToFile()" class="px-3.5 py-2 rounded-xl bg-[#09090B] hover:bg-zinc-800 text-xs font-display font-bold text-white">
+              📥 Descargar HTML para Drive
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center text-xs font-medium text-[#475569]">
+        © 2026 Loot &amp; Loop · Karaoke · Teatro · Vestuario · Olarain, Donostia - San Sebastián.
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: RESERVA DE TURNO (CENTRADO, FONDO BLANCO, LETRA NEGRA) -->
+  <div id="signupModal" class="modal-overlay is-hidden">
+    <div id="signupBackdrop" class="fixed inset-0 bg-black/50 glass-blur"></div>
+    <div class="relative w-full max-w-md rounded-3xl bg-[#FFFFFF] border-2 border-[#09090B] shadow-2xl p-6 sm:p-7 z-10 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-[#059669] block">Temática: Años 80 & Movida Retro</span>
+          <h3 id="signupModalTitle" class="font-display font-bold text-xl text-[#09090B] mt-0.5">Reservar Turno · Karaoke Night</h3>
+        </div>
+        <button type="button" onclick="closeSignupModal()" class="w-8 h-8 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569] hover:text-[#09090B] flex items-center justify-center font-bold shrink-0">✕</button>
+      </div>
+
+      <div class="p-3 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] text-xs text-[#334155] leading-relaxed">
+        ℹ️ <strong class="text-[#09090B]">Reservar turno es gratis (0 LC al reservar):</strong> asegura tu plaza en el escenario de Olarain. Ganarás tus Loot Coins al participar y competir en directo.
+      </div>
+
+      <form id="signupForm" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="signupContestSelect" class="block text-xs font-bold text-[#09090B] mb-1">Modalidad</label>
+            <select id="signupContestSelect" class="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-bold text-[#09090B] focus:outline-none focus:border-[#059669]">
+              <option value="Teatro & Impro Show">🎭 Teatro & Impro (18:30h)</option>
+              <option value="Karaoke Night">🎤 Karaoke Night (21:00h)</option>
+            </select>
+          </div>
+          <div>
+            <label for="signupDaySelect" class="block text-xs font-bold text-[#09090B] mb-1">Día del finde</label>
+            <select id="signupDaySelect" class="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-bold text-[#059669] focus:outline-none focus:border-[#059669]">
+              <option value="Viernes">Viernes</option>
+              <option value="Sábado">Sábado</option>
+              <option value="Domingo">Domingo</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="artistNameInput" class="block text-xs font-bold text-[#09090B] mb-1">Nombre artístico o grupo</label>
+          <input type="text" id="artistNameInput" required placeholder="Ej. Ane & Los Retro" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-sm text-[#09090B] placeholder-[#94A3B8] focus:outline-none focus:border-[#059669]" />
+        </div>
+
+        <div>
+          <label for="performanceTitleInput" class="block text-xs font-bold text-[#09090B] mb-1">Canción o escena propuesta</label>
+          <input type="text" id="performanceTitleInput" required placeholder="Ej. Chica de Ayer / Escena Regreso al Futuro" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-sm text-[#09090B] placeholder-[#94A3B8] focus:outline-none focus:border-[#059669]" />
+        </div>
+
+        <button type="submit" class="w-full py-3.5 px-5 rounded-2xl bg-[#09090B] hover:bg-zinc-800 text-white font-display font-bold text-sm transition-all">
+          Confirmar reserva de turno (0 LC)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: DETALLE DE PRENDA SECOND-HAND (CENTRADO, FONDO BLANCO, LETRA NEGRA) -->
+  <div id="productModal" class="modal-overlay is-hidden">
+    <div id="modalBackdrop" class="fixed inset-0 bg-black/50 glass-blur"></div>
+    <div id="modalContent" class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FFFFFF] border-2 border-[#09090B] shadow-2xl z-10">
+      <!-- Rellenado dinámico -->
+    </div>
+  </div>
+
+  <!-- DRAWER LATERAL 'MIS CANJES' (FONDO BLANCO, LETRA NEGRA, TICKETS QR LL-OLA-XXXX) -->
+  <div id="canjesDrawer" class="fixed inset-0 z-[105] hidden">
+    <div id="drawerBackdrop" class="fixed inset-0 bg-black/50 glass-blur"></div>
+
+    <aside class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-[#FFFFFF] border-l border-[#E2E8F0] shadow-2xl flex flex-col z-10">
+      <div class="p-5 sm:p-6 border-b border-[#E2E8F0] flex items-center justify-between bg-[#F8FAFC]">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-[#059669] block">Tickets QR · Showroom Olarain</span>
+          <h3 class="font-display font-bold text-xl text-[#09090B]">Mis Canjes Second-Hand</h3>
+        </div>
+        <button id="closeDrawerBtn" type="button" class="w-9 h-9 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] text-[#475569] hover:text-[#09090B] flex items-center justify-center font-bold">
+          ✕
+        </button>
+      </div>
+
+      <div class="px-6 py-3 bg-[#ECFDF5] border-b border-[#A7F3D0] flex items-center justify-between text-xs">
+        <span class="text-[#09090B] font-semibold">Saldo disponible en tu Pass:</span>
+        <span class="font-display font-bold text-sm text-[#D97706]"><span id="drawerCoinsDisplay">280</span> LC 🪙</span>
+      </div>
+
+      <div id="redeemedListContainer" class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
+        <!-- Renderizado dinámico -->
+      </div>
+
+      <div class="p-4 sm:p-5 border-t border-[#E2E8F0] bg-[#F8FAFC] text-xs text-[#334155]">
+        Enseña tu código QR en el perchero <strong class="text-[#09090B]">LOOT & LOOP de Olarain</strong> (Donostia) para recoger tu pieza única.
+      </div>
+    </aside>
+  </div>
+
+  <!-- JAVASCRIPT INTERACTIVO COMPLETO -->
+  <script>
+    // Estado global SIN racha de participación
+    const state = {
+      coins: 280,
+      totalWeekendEarned: 460,
+      redeemedCount: 1,
+      lastPrize: '2º Puesto Karaoke · +180 LC',
+      simMode: 'Karaoke Night',
+      weekendHistory: [
+        { day: 'Sábado', contest: 'Karaoke Night', place: '2º Puesto', coins: 180 },
+        { day: 'Viernes', contest: 'Teatro & Impro', place: '1er Puesto', coins: 280 }
+      ],
+      activeFilter: 'all',
+      affordableOnly: false,
+      sortBy: 'featured',
+      searchQuery: '',
+      redeemedTickets: [],
+      collectiveClothes: 642,
+      selectedThemeIndex: 0
+    };
+
+    // Tabla oficial de puntos por modalidad
+    const prizeTable = {
+      'Karaoke Night': {
+        '1er Puesto': 300,
+        '2º Puesto': 180,
+        '3er Puesto': 100,
+        'Participar': 40
+      },
+      'Teatro & Impro': {
+        '1er Puesto': 320,
+        '2º Puesto': 200,
+        '3er Puesto': 120,
+        'Participar': 50
+      }
+    };
+
+    // Próximas 4 temáticas semanales (Viernes a Domingo)
+    const upcomingThemes = [
+      {
+        edition: 'Próxima Semana · Ed. #15',
+        accent: 'theater',
+        title: '🎬 Bandas Sonoras & Disney',
+        shortDesc: 'Viernes a Domingo: canciones de películas, musicales y doblaje de escenas.',
+        fullDesc: 'Tanto Teatro & Impro (18:30h) como Karaoke Night (21:00h) estarán dedicados los 3 días a canciones de películas, musicales y doblaje de escenas míticas.'
+      },
+      {
+        edition: 'En 2 Semanas · Ed. #16',
+        accent: 'karaoke',
+        title: '💿 Cultura Urbana & 2000s',
+        shortDesc: 'Viernes a Domingo: hip-hop clásico, R&B dosmilero, pop MTV e impro urbana.',
+        fullDesc: 'Revive los hits de los 2000 en Karaoke Night (21:00h) y escenas de cultura pop e impro urbana en Teatro & Impro Show (18:30h) de viernes a domingo.'
+      },
+      {
+        edition: 'En 3 Semanas · Ed. #17',
+        accent: 'emerald',
+        title: '🎸 Euskal Rock & Verbena',
+        shortDesc: 'Viernes a Domingo: clásicos en euskera, himnos de txosnas y microteatro.',
+        fullDesc: 'Fin de semana especial con clásicos en euskera, verbena y microteatro humorístico donostiarra los 3 días en el escenario de Olarain.'
+      },
+      {
+        edition: 'En 4 Semanas · Ed. #18',
+        accent: 'gold',
+        title: '📻 Clásicos del Pop & Rock',
+        shortDesc: 'Viernes a Domingo: grandes himnos internacionales y teatro dramático/cómico.',
+        fullDesc: 'Un recorrido por las mejores décadas del pop y el rock mundial con escenas teatrales inspiradas en leyendas de la música los 3 días.'
+      }
+    ];
+
+    // Catálogo de 15 Prendas Únicas de Segunda Mano Verificadas e Higienizadas
+    const secondHandCatalog = [
+      {
+        id: 'cazadora-denim-azul-vintage',
+        category: 'jackets',
+        catLabel: 'Chaquetas & Abrigos',
+        title: 'Cazadora Denim Azul Vintage',
+        conditionTag: 'Vintage 90s · 9.5/10',
+        size: 'Talla L (Fit Oversize)',
+        cost: 390,
+        measurements: 'Pecho 60 cm · Largo 66 cm · 100% algodón denim grueso',
+        details: 'Cazadora vaquera azul clásico con bolsillos frontales con solapa y botones metálicos.',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'cazadora-piel-biker',
+        category: 'jackets',
+        catLabel: 'Chaquetas & Abrigos',
+        title: 'Cazadora Piel Biker Vintage',
+        conditionTag: 'Vintage · 9.5/10',
+        size: 'Talla L',
+        cost: 480,
+        measurements: 'Pecho 59 cm · Largo 65 cm · Piel curtida auténtica con forro acolchado',
+        details: 'Cazadora biker de piel negra con cremalleras metálicas pesadas, restaurada e higienizada con ozono.',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'sudadera-hoodie-gris',
+        category: 'hoodies',
+        catLabel: 'Sudaderas',
+        title: 'Sudadera Hoodie Oversize Gris',
+        conditionTag: 'Vintage · 9.3/10',
+        size: 'Talla M/L',
+        cost: 310,
+        measurements: 'Pecho 60 cm · Largo 70 cm · Felpa algodón grueso 400 gsm',
+        details: 'Sudadera con capucha forrada, bolsillo canguro y caída oversize en tono gris jaspeado.',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'camiseta-blanca-heavyweight',
+        category: 'tees',
+        catLabel: 'Camisetas & Camisas',
+        title: 'Camiseta Blanca Heavyweight',
+        conditionTag: 'Como nuevo · 9.7/10',
+        size: 'Talla M',
+        cost: 170,
+        measurements: 'Pecho 55 cm · Largo 71 cm · 100% algodón 240 gsm',
+        details: 'Camiseta blanca de cuello cerrado y alto gramaje, sin manchas ni deformaciones.',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'chaqueta-harrington-beige',
+        category: 'jackets',
+        catLabel: 'Chaquetas & Abrigos',
+        title: 'Chaqueta Harrington Beige Archive',
+        conditionTag: 'Como nuevo · 9.5/10',
+        size: 'Talla L',
+        cost: 360,
+        measurements: 'Pecho 61 cm · Largo 69 cm · Sarga de algodón repelente al agua',
+        details: 'Chaqueta clásica color piedra con cuello abotonado y forro interior transpirable.',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'camiseta-grafica-negra-90s',
+        category: 'tees',
+        catLabel: 'Camisetas & Camisas',
+        title: 'Camiseta Gráfica Negra Vintage 90s',
+        conditionTag: 'Vintage 90s · 9.4/10',
+        size: 'Talla L',
+        cost: 195,
+        measurements: 'Pecho 57 cm · Largo 72 cm · Algodón lavado efecto carbón',
+        details: 'Camiseta negra vintage con gráfico frontal intacto y lavado suave natural.',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'vaqueros-lavado-acido-90s',
+        category: 'pants',
+        catLabel: 'Pantalones & Vaqueros',
+        title: 'Vaqueros Lavado Ácido 90s',
+        conditionTag: 'Vintage 90s · 9.4/10',
+        size: 'Talla W31 L32 (40-42 EU)',
+        cost: 340,
+        measurements: 'Cintura 40 cm · Largo total 103 cm · Denim grueso lavado claro',
+        details: 'Vaqueros vintage con acabado acid-wash auténtico de los 90 y remaches metálicos originales.',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'zapatillas-running-rojas',
+        category: 'sneakers',
+        catLabel: 'Zapatillas',
+        title: 'Zapatillas Running Rojas Retro',
+        conditionTag: 'Restaurado · 9.5/10',
+        size: 'Talla 42 EU',
+        cost: 420,
+        measurements: 'Plantilla 26.5 cm · Higienizadas con ozono y vapor',
+        details: 'Zapatillas deportivas ligeras en rojo intenso con mediasuela amortiguada y plantilla desinfectada.',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'sudadera-crewneck-blanca',
+        category: 'hoodies',
+        catLabel: 'Sudaderas',
+        title: 'Sudadera Crewneck Blanca Minimal',
+        conditionTag: 'Como nuevo · 9.6/10',
+        size: 'Talla M',
+        cost: 270,
+        measurements: 'Pecho 58 cm · Largo 68 cm · Felpa suave interior perchado',
+        details: 'Sudadera blanca de cuello redondo con puños elásticos firmes e higienizada.',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'camisa-vintage-botones',
+        category: 'tees',
+        catLabel: 'Camisetas & Camisas',
+        title: 'Camisa Vintage Botones Relaxed',
+        conditionTag: 'Vintage · 9.4/10',
+        size: 'Talla L',
+        cost: 230,
+        measurements: 'Pecho 59 cm · Largo 74 cm · Tejido ligero de algodón estampado',
+        details: 'Camisa de corte relajado con botones completos, perfecta para llevar abierta o abrochada.',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'zapatillas-blancas-court',
+        category: 'sneakers',
+        catLabel: 'Zapatillas',
+        title: 'Zapatillas Blancas Clásicas Court',
+        conditionTag: 'Restaurado · 9.4/10',
+        size: 'Talla 41 EU',
+        cost: 390,
+        measurements: 'Plantilla 26 cm · Higienizadas con ozono y vapor',
+        details: 'Zapatillas urbanas blancas de perfil clásico con suela limpia al 90% de vida útil.',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'vaqueros-rectos-selvedge',
+        category: 'pants',
+        catLabel: 'Pantalones & Vaqueros',
+        title: 'Vaqueros Rectos Selvedge Azul',
+        conditionTag: 'Vintage · 9.5/10',
+        size: 'Talla W32 L32 (42 EU)',
+        cost: 330,
+        measurements: 'Cintura 41 cm · Largo total 104 cm · Pierna recta clásica',
+        details: 'Vaqueros azul índigo de corte recto tradicional sin rotos e higienizados.',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'gorra-dad-cap-lavado',
+        category: 'accessories',
+        catLabel: 'Accesorios',
+        title: 'Gorra Dad Cap Algodón Lavado',
+        conditionTag: 'Como nuevo · 9.7/10',
+        size: 'Talla Única Ajustable',
+        cost: 140,
+        measurements: 'Contorno 54 – 61 cm · Correa trasera regulable',
+        details: 'Gorra curva de algodón lavado suave con interior desinfectado con vapor.',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'mochila-urbana-canvas',
+        category: 'accessories',
+        catLabel: 'Accesorios',
+        title: 'Mochila Urbana Canvas Negra',
+        conditionTag: 'Vintage · 9.4/10',
+        size: 'Talla Única (18L)',
+        cost: 220,
+        measurements: '42 x 30 x 14 cm · Lona resistente con compartimento acolchado',
+        details: 'Mochila negra de lona gruesa con cremalleras revisadas e interior higienizado.',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'zapatillas-skate-lona',
+        category: 'sneakers',
+        catLabel: 'Zapatillas',
+        title: 'Zapatillas Skate Clásicas Lona',
+        conditionTag: 'Como nuevo · 9.3/10',
+        size: 'Talla 40 EU',
+        cost: 370,
+        measurements: 'Plantilla 25.5 cm · Higienizadas con ozono',
+        details: 'Zapatillas bajas de lona y ante estilo skate con suela vulcanizada y plantilla limpia.',
+        available: true,
+        image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=85'
+      }
+    ];
+
+    window.handleImageError = function(imgEl, label) {
+      imgEl.onerror = null;
+      const isDenimJacket = label.toLowerCase().includes('denim') || label.toLowerCase().includes('cazadora');
+      const svgFallback = isDenimJacket
+        ? `
+          <svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+            <rect width="800" height="1000" fill="#F8FAFC"/>
+            <rect x="44" y="44" width="712" height="912" rx="32" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="4"/>
+            <ellipse cx="400" cy="692" rx="195" ry="18" fill="#E2E8F0"/>
+            <!-- Mangas -->
+            <path d="M286 268 L178 352 L214 585 L278 568 L286 385 Z" fill="#2563EB" stroke="#1E3A8A" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M514 268 L622 352 L586 585 L522 568 L514 385 Z" fill="#2563EB" stroke="#1E3A8A" stroke-width="8" stroke-linejoin="round"/>
+            <rect x="206" y="552" width="72" height="28" rx="6" transform="rotate(-14 206 552)" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="6"/>
+            <rect x="524" y="534" width="72" height="28" rx="6" transform="rotate(14 524 534)" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="6"/>
+            <!-- Cuerpo Cazadora Vaquera -->
+            <path d="M286 268 L345 245 H455 L514 268 L522 652 H278 Z" fill="#3B82F6" stroke="#1E3A8A" stroke-width="8" stroke-linejoin="round"/>
+            <!-- Sombreado y costuras trucker -->
+            <line x1="332" y1="295" x2="332" y2="624" stroke="#93C5FD" stroke-width="4" stroke-dasharray="10 6"/>
+            <line x1="468" y1="295" x2="468" y2="624" stroke="#93C5FD" stroke-width="4" stroke-dasharray="10 6"/>
+            <!-- Cinturilla inferior -->
+            <rect x="278" y="622" width="244" height="30" rx="4" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="7"/>
+            <!-- Tapeta central con botones metálicos -->
+            <rect x="386" y="290" width="28" height="362" fill="#2563EB" stroke="#1E3A8A" stroke-width="6"/>
+            <circle cx="400" cy="330" r="5.5" fill="#F59E0B" stroke="#92400E" stroke-width="2"/>
+            <circle cx="400" cy="395" r="5.5" fill="#F59E0B" stroke="#92400E" stroke-width="2"/>
+            <circle cx="400" cy="460" r="5.5" fill="#F59E0B" stroke="#92400E" stroke-width="2"/>
+            <circle cx="400" cy="525" r="5.5" fill="#F59E0B" stroke="#92400E" stroke-width="2"/>
+            <circle cx="400" cy="590" r="5.5" fill="#F59E0B" stroke="#92400E" stroke-width="2"/>
+            <!-- Dos bolsillos frontales con solapa en punta -->
+            <path d="M306 372 H370 V444 H306 Z" fill="#2563EB" stroke="#1E3A8A" stroke-width="6"/>
+            <path d="M304 372 H372 L372 394 L338 408 L304 394 Z" fill="#60A5FA" stroke="#1E3A8A" stroke-width="6" stroke-linejoin="round"/>
+            <circle cx="338" cy="393" r="4.5" fill="#F59E0B"/>
+            <path d="M430 372 H494 V444 H430 Z" fill="#2563EB" stroke="#1E3A8A" stroke-width="6"/>
+            <path d="M428 372 H496 L496 394 L462 408 L428 394 Z" fill="#60A5FA" stroke="#1E3A8A" stroke-width="6" stroke-linejoin="round"/>
+            <circle cx="462" cy="393" r="4.5" fill="#F59E0B"/>
+            <!-- Cuello camisero vaquero -->
+            <path d="M342 245 L400 262 L458 245 L446 296 L400 278 L354 296 Z" fill="#93C5FD" stroke="#1E3A8A" stroke-width="7" stroke-linejoin="round"/>
+            <text x="400" y="762" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="30" fill="#09090B">Cazadora Denim Azul Vintage</text>
+            <text x="400" y="806" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="22" fill="#059669">LOOT &amp; LOOP · Vintage 90s</text>
+          </svg>
+        `.trim()
+        : `
+          <svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+            <rect width="800" height="1000" fill="#F8FAFC"/>
+            <rect x="40" y="40" width="720" height="920" rx="32" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="4"/>
+            <path d="M400 280 C400 250 425 230 450 230 C470 230 485 245 485 262 C485 278 472 288 455 294 L400 315 L250 390 H550 L400 315" fill="none" stroke="#09090B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M270 390 L240 660 H560 L530 390" fill="#ECFDF5" stroke="#059669" stroke-width="12" stroke-linejoin="round"/>
+            <text x="400" y="750" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="30" fill="#09090B">${label}</text>
+            <text x="400" y="795" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="22" fill="#059669">LOOT &amp; LOOP · Second-Hand</text>
+          </svg>
+        `.trim();
+      imgEl.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgFallback);
+    };
+
+    function triggerToast(title, subtitle, accent = 'emerald') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const borderClass = accent === 'gold' ? 'border-[#D97706]' : 'border-[#059669]';
+      const titleClass = accent === 'gold' ? 'text-[#D97706]' : 'text-[#059669]';
+
+      toast.className = `pointer-events-auto w-full p-4 rounded-2xl bg-[#FFFFFF] border-2 ${borderClass} shadow-xl transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `
+        <p class="font-display font-bold text-xs ${titleClass}">${title}</p>
+        <p class="text-xs text-[#334155] mt-1 leading-relaxed font-medium">${subtitle}</p>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // Cambiar modalidad en el simulador del Stage Pass
+    window.setSimMode = function(mode) {
+      state.simMode = mode;
+      const btnKaraoke = document.getElementById('simModeKaraoke');
+      const btnTheater = document.getElementById('simModeTheater');
+
+      if (mode === 'Karaoke Night') {
+        btnKaraoke.className = 'px-2.5 py-1 rounded-lg text-[11px] font-display font-bold bg-[#DB2777] text-white transition-all';
+        btnTheater.className = 'px-2.5 py-1 rounded-lg text-[11px] font-display font-bold text-[#334155] hover:text-[#09090B] transition-all';
+      } else {
+        btnTheater.className = 'px-2.5 py-1 rounded-lg text-[11px] font-display font-bold bg-[#7C3AED] text-white transition-all';
+        btnKaraoke.className = 'px-2.5 py-1 rounded-lg text-[11px] font-display font-bold text-[#334155] hover:text-[#09090B] transition-all';
+      }
+
+      const rates = prizeTable[mode];
+      document.getElementById('simLabel1st').textContent = `+${rates['1er Puesto']} LC`;
+      document.getElementById('simLabel2nd').textContent = `+${rates['2º Puesto']} LC`;
+      document.getElementById('simLabel3rd').textContent = `+${rates['3er Puesto']} LC`;
+      document.getElementById('simLabelPart').textContent = `+${rates['Participar']} LC`;
+    };
+
+    // Simular resultado del fin de semana
+    window.simulateResult = function(place) {
+      const mode = state.simMode;
+      const coinsWon = prizeTable[mode][place];
+      const shortContest = mode === 'Karaoke Night' ? 'Karaoke' : 'Teatro';
+
+      state.coins += coinsWon;
+      state.totalWeekendEarned += coinsWon;
+      state.lastPrize = `${place} ${shortContest} · +${coinsWon} LC`;
+      state.weekendHistory.unshift({
+        day: 'Finde',
+        contest: mode,
+        place,
+        coins: coinsWon
+      });
+
+      syncUI();
+      triggerToast(
+        `🏆 +${coinsWon} Loot Coins ganados`,
+        `${place} en ${mode}. Ya puedes canjear prendas en El Perchero Second-Hand.`,
+        'gold'
+      );
+    };
+
+    // Suma rápida de puntos con un solo clic
+    window.quickAddCoins = function(amount = 300) {
+      state.coins += amount;
+      state.totalWeekendEarned += amount;
+      state.lastPrize = `Bono Escenario Finde · +${amount} LC`;
+      state.weekendHistory.unshift({
+        day: 'Finde',
+        contest: 'Bono Escenario',
+        place: 'Suma rápida',
+        coins: amount
+      });
+
+      syncUI();
+      triggerToast(
+        `🪙 +${amount} Loot Coins sumados`,
+        `Saldo actualizado a ${state.coins} LC. Ya puedes canjear prendas del perchero.`,
+        'gold'
+      );
+    };
+
+    // Renderizar drawer 'Mis Canjes'
+    function renderDrawerTickets() {
+      const container = document.getElementById('redeemedListContainer');
+
+      if (state.redeemedTickets.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-5 rounded-2xl card-soft space-y-2.5">
+            <span class="text-4xl block">🧥</span>
+            <h4 class="font-display font-bold text-base text-[#09090B]">Aún no has canjeado prendas</h4>
+            <p class="text-xs text-[#475569] leading-relaxed">
+              Tienes <strong class="text-[#D97706]">${state.coins} LC</strong> ganados en concursos del finde. Elige cualquier pieza única del Perchero Second-Hand y genera tu QR de recogida en Olarain.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.redeemedTickets.map(ticket => `
+        <div class="p-4 rounded-2xl bg-[#FFFFFF] border-2 border-[#09090B] space-y-3 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] font-display font-bold text-xs tracking-wide">
+              ${ticket.ticketCode}
+            </span>
+            <span class="text-xs font-display font-bold text-[#D97706]">-${ticket.cost} LC</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <img src="${ticket.image}" alt="${ticket.title}" onerror="handleImageError(this, '${ticket.title.replace(/'/g, '')}')" class="w-16 h-20 rounded-xl object-cover bg-[#F8FAFC] border border-[#E2E8F0] shrink-0" />
+            <div class="min-w-0">
+              <span class="text-[10px] font-display font-bold uppercase tracking-wider text-[#D97706] block">${ticket.conditionTag}</span>
+              <h4 class="font-display font-bold text-sm text-[#09090B] leading-snug">${ticket.title}</h4>
+              <p class="text-xs text-[#334155] font-semibold mt-1">${ticket.size}</p>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between gap-3">
+            <div class="text-[11px] text-[#334155] space-y-0.5">
+              <span class="font-display font-bold text-[#09090B] block">Recogida en Olarain</span>
+              <span class="block">Mié–Dom · 17:00 a 22:30h</span>
+              <span class="text-[#059669] font-semibold block">Canjeado: ${ticket.redeemedAt}</span>
+            </div>
+            <!-- Código QR visual -->
+            <div class="w-12 h-12 rounded-lg bg-[#FFFFFF] border border-[#09090B] p-1 shrink-0 flex items-center justify-center" aria-label="Código QR ${ticket.ticketCode}">
+              <svg viewBox="0 0 36 36" class="w-full h-full fill-[#09090B]">
+                <rect x="2" y="2" width="10" height="10" rx="1.5"/>
+                <rect x="4" y="4" width="6" height="6" fill="#FFFFFF"/>
+                <rect x="5.5" y="5.5" width="3" height="3"/>
+                <rect x="24" y="2" width="10" height="10" rx="1.5"/>
+                <rect x="26" y="4" width="6" height="6" fill="#FFFFFF"/>
+                <rect x="27.5" y="5.5" width="3" height="3"/>
+                <rect x="2" y="24" width="10" height="10" rx="1.5"/>
+                <rect x="4" y="26" width="6" height="6" fill="#FFFFFF"/>
+                <rect x="5.5" y="27.5" width="3" height="3"/>
+                <rect x="15" y="4" width="3" height="6"/>
+                <rect x="15" y="14" width="6" height="6" fill="#059669"/>
+                <rect x="4" y="15" width="7" height="3"/>
+                <rect x="24" y="15" width="9" height="3"/>
+                <rect x="15" y="24" width="4" height="9"/>
+                <rect x="23" y="23" width="5" height="5"/>
+                <rect x="30" y="28" width="4" height="6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Sincronizar toda la interfaz con el estado actual
+    function syncUI() {
+      const navCoins = document.getElementById('navCoinsValue');
+      const passCoins = document.getElementById('passCoinsBig');
+      if (navCoins) {
+        navCoins.textContent = state.coins;
+        navCoins.classList.remove('coin-pop');
+        void navCoins.offsetWidth;
+        navCoins.classList.add('coin-pop');
+      }
+      if (passCoins) {
+        passCoins.textContent = state.coins;
+        passCoins.classList.remove('coin-pop');
+        void passCoins.offsetWidth;
+        passCoins.classList.add('coin-pop');
+      }
+
+      document.getElementById('redeemedBadgeCount').textContent = state.redeemedTickets.length;
+      document.getElementById('drawerCoinsDisplay').textContent = state.coins;
+      document.getElementById('catalogSaldoDisplay').textContent = `${state.coins} Loot Coins`;
+      document.getElementById('checkboxCoinsLabel').textContent = `${state.coins} LC`;
+      document.getElementById('passWeekendEarnedBadge').textContent = `🏆 Ganado los Findes: ${state.totalWeekendEarned} LC`;
+      document.getElementById('passRedeemedStats').textContent = `Prendas canjeadas: ${state.redeemedCount}`;
+      document.getElementById('lastWeekendPrizeText').textContent = state.lastPrize;
+      document.getElementById('statClothesReused').textContent = `${state.collectiveClothes} prendas`;
+
+      const tierTag = document.getElementById('passTierTag');
+      if (state.totalWeekendEarned >= 800) {
+        tierTag.textContent = 'Estrella del Escenario 🏆';
+      } else if (state.totalWeekendEarned >= 400) {
+        tierTag.textContent = 'Artista de Finde 🎤';
+      } else {
+        tierTag.textContent = 'Debutante Olarain 🎟️';
+      }
+
+      // Renderizar historial reciente del fin de semana
+      const historyList = document.getElementById('weekendHistoryList');
+      historyList.innerHTML = state.weekendHistory.slice(0, 4).map(entry => `
+        <div class="px-3 py-2 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] flex items-center justify-between gap-2 text-xs">
+          <span class="text-[#334155] truncate"><strong class="text-[#09090B]">${entry.place}</strong> · ${entry.contest} (${entry.day})</span>
+          <span class="font-display font-bold text-[#D97706] shrink-0">+${entry.coins} LC</span>
+        </div>
+      `).join('');
+
+      // Actualizar barra de progreso hacia la prenda objetivo
+      const nextTarget = secondHandCatalog.find(i => i.available) || secondHandCatalog[0];
+      const pct = Math.min(100, Math.round((state.coins / nextTarget.cost) * 100));
+      const remaining = Math.max(0, nextTarget.cost - state.coins);
+      document.getElementById('progressGoalPct').textContent = `${pct}%`;
+      document.getElementById('passGoalBar').style.width = `${pct}%`;
+      document.getElementById('progressGoalText').textContent = remaining === 0
+        ? `¡Ya puedes canjear ${nextTarget.title} (${nextTarget.cost} LC)!`
+        : `Te faltan ${remaining} LC para ${nextTarget.title} (${nextTarget.cost} LC)`;
+
+      renderThemes();
+      renderSecondHandCatalog();
+      renderDrawerTickets();
+    }
+
+    // Seleccionar temática semanal
+    window.selectTheme = function(index) {
+      state.selectedThemeIndex = index;
+      renderThemes();
+    };
+
+    // Renderizar próximas 4 temáticas semanales
+    function renderThemes() {
+      const grid = document.getElementById('themesGrid');
+      const detailBanner = document.getElementById('themeDetailBanner');
+
+      grid.innerHTML = upcomingThemes.map((theme, idx) => {
+        const isSelected = state.selectedThemeIndex === idx;
+        return `
+          <button type="button" onclick="selectTheme(${idx})" class="text-left p-4 rounded-2xl transition-all cursor-pointer ${
+            isSelected
+              ? 'bg-[#FFFFFF] border-2 border-[#09090B] shadow-md'
+              : 'bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#09090B]'
+          }">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#059669] block">${theme.edition}</span>
+            <h4 class="font-display font-bold text-sm text-[#09090B] mt-1">${theme.title}</h4>
+            <p class="text-xs text-[#475569] mt-1.5 leading-relaxed">${theme.shortDesc}</p>
+          </button>
+        `;
+      }).join('');
+
+      const activeTheme = upcomingThemes[state.selectedThemeIndex] || upcomingThemes[0];
+      detailBanner.innerHTML = `
+        <div class="space-y-0.5">
+          <span class="font-display font-bold text-[#09090B] block">${activeTheme.edition} · ${activeTheme.title}</span>
+          <span class="text-[#334155] block">${activeTheme.fullDesc}</span>
+        </div>
+        <button type="button" onclick="openSignupModal('Karaoke Night')" class="px-4 py-2 rounded-xl bg-[#09090B] hover:bg-zinc-800 text-white font-display font-bold text-xs shrink-0">
+          Apuntarme (0 LC)
+        </button>
+      `;
+    }
+
+    // Renderizar catálogo de 15 prendas de segunda mano
+    function renderSecondHandCatalog() {
+      const grid = document.getElementById('secondHandGrid');
+      const query = state.searchQuery.trim().toLowerCase();
+
+      let items = secondHandCatalog.filter(item => {
+        if (state.activeFilter !== 'all' && item.category !== state.activeFilter) return false;
+        if (state.affordableOnly && (!item.available || item.cost > state.coins)) return false;
+        if (query) {
+          const haystack = `${item.title} ${item.catLabel} ${item.size} ${item.conditionTag}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (state.sortBy === 'asc') {
+        items = [...items].sort((a, b) => a.cost - b.cost);
+      } else if (state.sortBy === 'desc') {
+        items = [...items].sort((a, b) => b.cost - a.cost);
+      }
+
+      document.getElementById('catalogTotalCount').textContent = items.length;
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full p-10 rounded-3xl card-soft text-center space-y-2">
+            <span class="text-3xl block">🔍</span>
+            <h3 class="font-display font-bold text-lg text-[#09090B]">No hay prendas con estos filtros</h3>
+            <p class="text-xs text-[#475569]">Prueba a desactivar el filtro de saldo o cambiar la categoría.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => {
+        const canAfford = item.available && state.coins >= item.cost;
+        return `
+          <article class="rounded-3xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#09090B] transition-all overflow-hidden flex flex-col justify-between shadow-sm group">
+            <div>
+              <div class="relative aspect-[4/5] bg-[#F8FAFC] overflow-hidden border-b border-[#E2E8F0]">
+                <img
+                  src="${item.image}"
+                  alt="${item.title}"
+                  onerror="handleImageError(this, '${item.title.replace(/'/g, '')}')"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${!item.available ? 'opacity-50 grayscale' : ''}"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#FFFFFF]/95 border border-[#E2E8F0] text-[11px] font-display font-bold text-[#09090B] shadow-sm">
+                  ♻️ ${item.conditionTag}
+                </span>
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#059669] text-white text-[11px] font-display font-bold shadow-sm">
+                  ${item.available ? '✓ Higienizada' : 'Canjeada'}
+                </span>
+                <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-xl bg-[#FFFFFF]/95 border border-[#E2E8F0] text-[11px] font-display font-bold text-[#09090B]">
+                  ${item.size}
+                </span>
+                <button
+                  type="button"
+                  onclick="openProductModal('${item.id}')"
+                  class="absolute bottom-3 right-3 px-3 py-1 rounded-xl bg-[#09090B] hover:bg-zinc-800 text-white text-[11px] font-display font-bold shadow-sm transition-all cursor-pointer">
+                  Ver detalles
+                </button>
+              </div>
+
+              <div class="p-5 space-y-1.5">
+                <span class="text-[11px] font-bold text-[#475569] block">${item.catLabel}</span>
+                <h3 class="font-display font-bold text-lg text-[#09090B] leading-snug">${item.title}</h3>
+                <p class="text-xs text-[#475569] line-clamp-2 leading-relaxed">${item.details}</p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-3 border-t border-[#F1F5F9] flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[10px] font-semibold text-[#475569] block">Coste único</span>
+                <span class="font-display font-bold text-lg text-[#D97706]">${item.cost} LC 🪙</span>
+              </div>
+
+              <button
+                type="button"
+                onclick="redeemSecondHandItem('${item.id}')"
+                ${!item.available ? 'disabled' : ''}
+                class="px-4 py-2.5 rounded-xl font-display font-bold text-xs transition-all ${
+                  !item.available
+                    ? 'bg-[#F1F5F9] text-[#64748B] cursor-not-allowed'
+                    : canAfford
+                      ? 'bg-[#059669] hover:bg-emerald-700 text-white shadow-sm cursor-pointer'
+                      : 'bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#09090B] text-[#09090B] cursor-pointer'
+                }">
+                ${!item.available ? 'Agotada' : canAfford ? 'Canjear ahora' : `Faltan ${item.cost - state.coins} LC`}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Canjear una prenda única y generar ticket QR
+    window.redeemSecondHandItem = function(itemId) {
+      const item = secondHandCatalog.find(i => i.id === itemId);
+      if (!item || !item.available) return;
+
+      if (state.coins < item.cost) {
+        openProductModal(itemId);
+        triggerToast(
+          `🪙 Saldo insuficiente (${state.coins} / ${item.cost} LC)`,
+          `Te faltan ${item.cost - state.coins} LC. Usa el simulador o el botón +300 LC para probar el canje.`,
+          'gold'
+        );
+        return;
+      }
+
+      state.coins -= item.cost;
+      item.available = false;
+      state.redeemedCount += 1;
+      state.collectiveClothes += 1;
+
+      const randomCode = Math.floor(1000 + Math.random() * 9000);
+      const ticketCode = `LL-OLA-${randomCode}`;
+
+      state.redeemedTickets.unshift({
+        ticketCode,
+        title: item.title,
+        conditionTag: item.conditionTag,
+        size: item.size,
+        cost: item.cost,
+        image: item.image,
+        redeemedAt: 'Hoy · Olarain'
+      });
+
+      syncUI();
+      openDrawer();
+      triggerToast(
+        `🎉 ¡Prenda canjeada! (${ticketCode})`,
+        `Has reservado "${item.title}" por ${item.cost} LC. Presenta tu QR en Olarain.`,
+        'emerald'
+      );
+    };
+
+    // Abrir modal con detalles de la prenda
+    window.openProductModal = function(itemId) {
+      const item = secondHandCatalog.find(i => i.id === itemId);
+      if (!item) return;
+
+      const canAfford = item.available && state.coins >= item.cost;
+      const modal = document.getElementById('productModal');
+      const modalContent = document.getElementById('modalContent');
+
+      modalContent.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2">
+          <div class="relative aspect-[4/5] sm:aspect-auto bg-[#F8FAFC] border-b sm:border-b-0 sm:border-r border-[#E2E8F0]">
+            <img src="${item.image}" alt="${item.title}" onerror="handleImageError(this, '${item.title.replace(/'/g, '')}')" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#FFFFFF]/95 border border-[#E2E8F0] text-[11px] font-display font-bold text-[#09090B]">
+              ♻️ ${item.conditionTag}
+            </span>
+          </div>
+
+          <div class="p-6 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#059669] block">${item.catLabel}</span>
+                  <h3 class="font-display font-bold text-xl text-[#09090B] mt-0.5">${item.title}</h3>
+                </div>
+                <button type="button" onclick="closeProductModal()" class="w-8 h-8 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569] hover:text-[#09090B] flex items-center justify-center font-bold shrink-0">✕</button>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-bold text-[#09090B]">${item.size}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] text-xs font-bold text-[#059669]">✓ Higienizada con vapor</span>
+              </div>
+
+              <p class="text-xs sm:text-sm text-[#334155] leading-relaxed">${item.details}</p>
+
+              <div class="p-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#334155]">
+                <strong class="text-[#09090B] block mb-0.5">📏 Medidas verificadas:</strong>
+                ${item.measurements}
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-3 border-t border-[#E2E8F0]">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-[#475569]">Precio de canje:</span>
+                <span class="font-display font-bold text-xl text-[#D97706]">${item.cost} LC 🪙</span>
+              </div>
+
+              <button
+                type="button"
+                onclick="redeemSecondHandItem('${item.id}'); closeProductModal();"
+                ${!item.available ? 'disabled' : ''}
+                class="w-full py-3.5 px-5 rounded-2xl font-display font-bold text-sm transition-all ${
+                  !item.available
+                    ? 'bg-[#F1F5F9] text-[#64748B] cursor-not-allowed'
+                    : canAfford
+                      ? 'bg-[#059669] hover:bg-emerald-700 text-white shadow-sm cursor-pointer'
+                      : 'bg-[#FFFBEB] border border-[#FDE68A] text-[#D97706]'
+                }">
+                ${
+                  !item.available
+                    ? 'Prenda ya canjeada'
+                    : canAfford
+                      ? `Canjear prenda · -${item.cost} LC`
+                      : `Te faltan ${item.cost - state.coins} LC`
+                }
+              </button>
+              ${
+                item.available && !canAfford
+                  ? `<button type="button" onclick="quickAddCoins(300); openProductModal('${item.id}');" class="w-full py-2.5 px-4 rounded-xl bg-[#D97706] hover:bg-amber-700 text-white font-display font-bold text-xs transition-all cursor-pointer">
+                      +300 LC · Sumar puntos para canjear ahora
+                    </button>`
+                  : ''
+              }
+            </div>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('is-hidden');
+    };
+
+    window.closeProductModal = function() {
+      document.getElementById('productModal').classList.add('is-hidden');
+    };
+    document.getElementById('modalBackdrop').addEventListener('click', closeProductModal);
+
+    // Abrir y cerrar modal de reserva de turno
+    window.openSignupModal = function(defaultContest = 'Karaoke Night') {
+      const select = document.getElementById('signupContestSelect');
+      select.value = defaultContest;
+      document.getElementById('signupModalTitle').textContent = `Reservar Turno · ${defaultContest}`;
+      document.getElementById('signupModal').classList.remove('is-hidden');
+    };
+
+    window.closeSignupModal = function() {
+      document.getElementById('signupModal').classList.add('is-hidden');
+    };
+    document.getElementById('signupBackdrop').addEventListener('click', closeSignupModal);
+
+    document.getElementById('signupContestSelect').addEventListener('change', (e) => {
+      document.getElementById('signupModalTitle').textContent = `Reservar Turno · ${e.target.value}`;
+    });
+
+    document.getElementById('signupForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const contest = document.getElementById('signupContestSelect').value;
+      const day = document.getElementById('signupDaySelect').value;
+      const artist = document.getElementById('artistNameInput').value.trim();
+      const piece = document.getElementById('performanceTitleInput').value.trim();
+
+      closeSignupModal();
+      e.target.reset();
+      triggerToast(
+        `🎟️ Turno reservado (0 LC) · ${day}`,
+        `Plaza confirmada para ${artist} en ${contest} con "${piece}". Ganarás tus Loot Coins al subir al escenario.`,
+        'emerald'
+      );
+    });
+
+    // Filtros, búsqueda y ordenación
+    document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeFilter = btn.dataset.cat;
+        document.querySelectorAll('.cat-filter-btn').forEach(b => {
+          b.classList.remove('active', 'bg-[#09090B]', 'text-white');
+          b.classList.add('card-soft', 'text-[#334155]');
+        });
+        btn.classList.add('active', 'bg-[#09090B]', 'text-white');
+        btn.classList.remove('card-soft', 'text-[#334155]');
+        renderSecondHandCatalog();
+      });
+    });
+
+    document.getElementById('affordableOnlyCheckbox').addEventListener('change', (e) => {
+      state.affordableOnly = e.target.checked;
+      renderSecondHandCatalog();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      state.sortBy = e.target.value;
+      renderSecondHandCatalog();
+    });
+
+    document.getElementById('searchCatalogInput').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderSecondHandCatalog();
+    });
+
+    // Drawer Mis Canjes
+    const drawer = document.getElementById('canjesDrawer');
+    function openDrawer() { drawer.classList.remove('hidden'); }
+    function closeDrawer() { drawer.classList.add('hidden'); }
+
+    document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+    document.getElementById('footerOpenDrawerBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+
+    // Acordeón FAQ
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const content = trigger.nextElementSibling;
+        const icon = trigger.querySelector('.faq-plus');
+        const isOpen = !content.classList.contains('hidden');
+
+        document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+        document.querySelectorAll('.faq-plus').forEach(p => p.textContent = '+');
+
+        if (!isOpen) {
+          content.classList.remove('hidden');
+          icon.textContent = '−';
+        }
+      });
+    });
+
+    // Menú móvil
+    document.getElementById('mobileMenuToggle').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Exportar la web completa como archivo .html listo para subir a Google Drive
+    window.exportPageToFile = function() {
+      const toastContainer = document.getElementById('toastContainer');
+      const savedToasts = toastContainer.innerHTML;
+      toastContainer.innerHTML = '';
+
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      toastContainer.innerHTML = savedToasts;
+
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'LOOT-AND-LOOP-Olarain.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      triggerToast(
+        '📥 Web exportada (LOOT-AND-LOOP-Olarain.html)',
+        'El archivo se ha guardado en tu carpeta Descargas. Súbelo a Google Drive con "+ Nuevo → Subir archivo".',
+        'emerald'
+      );
+    };
+
+    // Inicializar
+    syncUI();
+  </script>
+</body>
+</html>
